@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snowflake Summit 2026 — What's New Breakout Sessions 한국어 요약</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sf-blue: #29B5E8;
+    --sf-blue-dark: #1a8fb8;
+    --sf-navy: #0B1426;
+    --sf-navy-mid: #112240;
+    --sf-card: #162035;
+    --sf-card-light: #1d2d50;
+    --sf-text: #E8F0FE;
+    --sf-text-muted: #8BA3C7;
+    --sf-accent: #00D4B1;
+    --sf-gold: #FFB547;
+    --sf-pink: #FF6B9D;
+    --sf-green: #4CAF82;
+    --border: rgba(41,181,232,0.2);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Noto Sans KR', 'Inter', sans-serif; background: var(--sf-navy); color: var(--sf-text); line-height: 1.7; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0B1426 0%, #0D2137 40%, #0A1E3A 100%);
+    padding: 80px 40px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -150px; left: 50%;
+    transform: translateX(-50%);
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(41,181,232,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(41,181,232,0.15); border: 1px solid rgba(41,181,232,0.4);
+    color: var(--sf-blue); padding: 6px 18px; border-radius: 20px;
+    font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(28px, 4vw, 52px); font-weight: 800;
+    background: linear-gradient(135deg, #ffffff 0%, var(--sf-blue) 60%, var(--sf-accent) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: 12px;
+  }
+  .hero-sub { font-size: 16px; color: var(--sf-text-muted); margin-bottom: 48px; }
+  .hero-stats { display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; }
+  .stat-item { text-align: center; }
+  .stat-num { font-family: 'Inter', sans-serif; font-size: 36px; font-weight: 800; color: var(--sf-blue); display: block; }
+  .stat-label { font-size: 12px; color: var(--sf-text-muted); letter-spacing: 0.5px; }
+  .theme-banner {
+    margin-top: 40px; display: inline-flex; align-items: center; gap: 12px;
+    background: linear-gradient(135deg, rgba(0,212,177,0.1), rgba(41,181,232,0.1));
+    border: 1px solid rgba(0,212,177,0.3); border-radius: 12px; padding: 14px 28px;
+  }
+  .theme-text { font-size: 18px; font-weight: 700; color: var(--sf-accent); }
+
+  /* LAYOUT */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 64px 0; }
+  .section-title {
+    font-family: 'Inter', sans-serif; font-size: 26px; font-weight: 700; color: #fff;
+    margin-bottom: 8px; display: flex; align-items: center; gap: 12px;
+  }
+  .section-title::before { content: ''; display: block; width: 4px; height: 28px; background: linear-gradient(to bottom, var(--sf-blue), var(--sf-accent)); border-radius: 2px; }
+  .section-desc { color: var(--sf-text-muted); font-size: 15px; margin-bottom: 40px; padding-left: 16px; }
+  .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); margin: 0; }
+
+  /* RENAME BANNER */
+  .rename-banner {
+    background: linear-gradient(135deg, rgba(0,212,177,0.08), rgba(167,139,250,0.08));
+    border: 1px solid rgba(0,212,177,0.3); border-radius: 14px;
+    padding: 24px 28px; display: flex; gap: 32px; flex-wrap: wrap; margin-bottom: 32px; align-items: center;
+  }
+  .rename-item { display: flex; align-items: center; gap: 12px; }
+  .rename-label { font-size: 11px; color: var(--sf-text-muted); margin-right: 4px; }
+  .rename-from { font-size: 13px; color: var(--sf-text-muted); padding: 4px 12px; background: rgba(255,255,255,0.05); border-radius: 6px; }
+  .rename-arrow { font-size: 18px; color: var(--sf-accent); }
+  .rename-to { font-size: 15px; font-weight: 800; color: #fff; padding: 4px 14px; background: rgba(0,212,177,0.15); border: 1px solid rgba(0,212,177,0.4); border-radius: 6px; }
+  .to-platform { color: var(--sf-text-muted); font-size: 13px; margin-top: 6px; }
+  .to-platform a { color: var(--sf-blue); text-decoration: none; }
+  .to-platform a:hover { text-decoration: underline; }
+
+  /* 5 THEME GRID */
+  .acts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 40px; }
+  @media (max-width: 700px) { .acts-grid { grid-template-columns: 1fr; } }
+  .act-card { background: var(--sf-card); border-radius: 14px; padding: 24px 28px; border: 1px solid var(--border); position: relative; overflow: hidden; }
+  .act-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; }
+  .act-card.t1::before { background: linear-gradient(90deg, #FF6B9D, #A78BFA); }
+  .act-card.t2::before { background: linear-gradient(90deg, #29B5E8, #00D4B1); }
+  .act-card.t3::before { background: linear-gradient(90deg, #4CAF82, #29B5E8); }
+  .act-card.t4::before { background: linear-gradient(90deg, #FFB547, #4CAF82); }
+  .act-card.t5::before { background: linear-gradient(90deg, #FF6B9D, #FFB547); }
+  .act-num { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
+  .act-card.t1 .act-num { color: var(--sf-pink); }
+  .act-card.t2 .act-num { color: var(--sf-blue); }
+  .act-card.t3 .act-num { color: var(--sf-green); }
+  .act-card.t4 .act-num { color: var(--sf-gold); }
+  .act-card.t5 .act-num { color: var(--sf-pink); }
+  .act-card h3 { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+  .act-card ul { list-style: none; padding: 0; }
+  .act-card ul li { font-size: 12.5px; color: #A8C0E0; padding: 4px 0 4px 16px; position: relative; }
+  .act-card ul li::before { content: '▸'; position: absolute; left: 0; font-size: 10px; top: 6px; }
+  .act-card.t1 ul li::before { color: var(--sf-pink); }
+  .act-card.t2 ul li::before { color: var(--sf-blue); }
+  .act-card.t3 ul li::before { color: var(--sf-green); }
+  .act-card.t4 ul li::before { color: var(--sf-gold); }
+  .act-card.t5 ul li::before { color: var(--sf-pink); }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--sf-blue), var(--sf-accent), transparent); }
+  .timeline-item { position: relative; margin-bottom: 48px; }
+  .timeline-dot { position: absolute; left: -27px; top: 18px; width: 14px; height: 14px; border-radius: 50%; background: var(--sf-blue); border: 2px solid var(--sf-navy); box-shadow: 0 0 0 3px rgba(41,181,232,0.25); }
+  .timeline-card { background: var(--sf-card); border: 1px solid var(--border); border-radius: 16px; padding: 28px 32px; position: relative; overflow: hidden; }
+  .timeline-card::after { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: linear-gradient(to bottom, var(--sf-blue), var(--sf-accent)); border-radius: 2px 0 0 2px; }
+
+  /* THEME GROUP HEADER */
+  .theme-group-header {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 20px; border-radius: 12px; margin-bottom: 24px;
+    background: var(--sf-card-light); border: 1px solid var(--border);
+  }
+  .theme-emoji { font-size: 24px; }
+  .theme-group-title { font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 800; color: #fff; }
+  .theme-group-subtitle { font-size: 12px; color: var(--sf-text-muted); margin-top: 2px; }
+  .theme-group { margin-bottom: 60px; }
+
+  .session-header { margin-bottom: 16px; }
+  .session-num { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: var(--sf-blue); margin-bottom: 6px; text-transform: uppercase; }
+  .timeline-card h3 { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 4px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .session-subtheme { font-size: 12px; color: var(--sf-text-muted); margin-bottom: 16px; font-style: italic; }
+
+  .scene-capture { width: 100%; border-radius: 12px; margin: 16px 0 6px; border: 1px solid rgba(41,181,232,0.25); display: block; box-shadow: 0 4px 24px rgba(0,0,0,0.4); }
+  .scene-caption { text-align: center; font-size: 11.5px; color: var(--sf-text-muted); margin-bottom: 20px; font-style: italic; }
+
+  .point-list { list-style: none; padding: 0; margin-bottom: 16px; }
+  .point-list li { padding: 7px 0 7px 22px; position: relative; font-size: 14px; color: #A8C0E0; line-height: 1.6; }
+  .point-list li::before { content: '▸'; position: absolute; left: 0; color: var(--sf-blue); font-size: 12px; top: 8px; }
+  .point-list li strong { color: #E0EEFF; }
+
+  .status-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .status-chip { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 10px; letter-spacing: 0.3px; }
+  .status-ga { background: rgba(76,175,130,0.2); color: var(--sf-green); }
+  .status-pp { background: rgba(41,181,232,0.15); color: var(--sf-blue); }
+  .status-priv { background: rgba(255,181,71,0.15); color: var(--sf-gold); }
+  .status-new { background: rgba(255,107,157,0.15); color: var(--sf-pink); }
+  .status-soon { background: rgba(167,139,250,0.15); color: #A78BFA; }
+
+  footer { text-align: center; padding: 32px; border-top: 1px solid var(--border); color: var(--sf-text-muted); font-size: 12px; }
+  footer a { color: var(--sf-blue); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 640px) {
+    .hero { padding: 48px 20px 40px; }
+    .hero-stats { gap: 24px; }
+    .acts-grid { grid-template-columns: 1fr; }
+    .timeline { padding-left: 20px; }
+    .timeline-card { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">SNOWFLAKE SUMMIT 2026 · BREAKOUT SESSIONS</div>
+  <h1>What's New Wrap-Up</h1>
+  <p class="hero-sub">Summit 2026 브레이크아웃 세션 전체 한국어 요약 | 2026년 6월</p>
+  <div class="hero-stats">
+    <div class="stat-item"><span class="stat-num">15</span><span class="stat-label">브레이크아웃 세션</span></div>
+    <div class="stat-item"><span class="stat-num">5</span><span class="stat-label">대 테마</span></div>
+    <div class="stat-item"><span class="stat-num">30+</span><span class="stat-label">주요 제품 발표</span></div>
+  </div>
+  <div class="theme-banner">
+    <span class="theme-text">Welcome to the Agentic Enterprise</span>
+  </div>
+</div>
+
+<!-- RENAME BANNER -->
+<section>
+  <div class="container">
+    <div class="section-title">공식 이름 변경</div>
+    <p class="section-desc">Summit 2026에서 발표된 2개 주요 제품 리브랜드</p>
+    <div class="rename-banner">
+      <div class="rename-item">
+        <span class="rename-label">기존</span>
+        <span class="rename-from">Cortex Code</span>
+        <span class="rename-arrow">→</span>
+        <span class="rename-to">Snowflake CoCo</span>
+      </div>
+      <div class="rename-item">
+        <span class="rename-label">기존</span>
+        <span class="rename-from">Snowflake Intelligence</span>
+        <span class="rename-arrow">→</span>
+        <span class="rename-to">Snowflake CoWork</span>
+      </div>
+    </div>
+    <p class="to-platform">Day 1 &amp; Day 2 키노트 상세 요약은 <a href="https://sf-summit26-kr.github.io/platform-keynote/">플랫폼 키노트 요약 페이지</a>에서 확인하세요.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 5 THEMES OVERVIEW -->
+<section>
+  <div class="container">
+    <div class="section-title">5대 테마</div>
+    <p class="section-desc">Summit 2026 브레이크아웃 세션을 관통하는 5가지 핵심 주제</p>
+    <div class="acts-grid">
+      <div class="act-card t1">
+        <div class="act-num">테마 1</div>
+        <h3>🤖 Agentic AI</h3>
+        <ul>
+          <li>WN202B: Snowflake CoWork &amp; Cortex Agents</li>
+          <li>WN203B: Cortex Code (CoCo)</li>
+          <li>WN214B: Agentic ML</li>
+        </ul>
+      </div>
+      <div class="act-card t2">
+        <div class="act-num">테마 2</div>
+        <h3>📊 AI-Ready Data Foundation</h3>
+        <ul>
+          <li>WN204B: Semantic Layer (Cortex Analyst)</li>
+          <li>WN207B: Connectivity for AI-Ready Pipelines</li>
+          <li>WN210B: Data &amp; AI Governance (Horizon)</li>
+        </ul>
+      </div>
+      <div class="act-card t3">
+        <div class="act-num">테마 3</div>
+        <h3>🛠 Developer Experience</h3>
+        <ul>
+          <li>WN215B: Build &amp; Deploy Apps</li>
+          <li>WN209B: Smart Pipeline Development</li>
+          <li>WN201B: AI-Powered Observability</li>
+        </ul>
+      </div>
+      <div class="act-card t4">
+        <div class="act-num">테마 4</div>
+        <h3>⚡ Platform</h3>
+        <ul>
+          <li>WN205B: Adaptive Compute</li>
+          <li>WN208B: Postgres &amp; Unistore</li>
+          <li>WN212B: Lakehouse Interoperability</li>
+          <li>WN206B: FinOps / Organizations</li>
+          <li>WN213B: Modernization &amp; Migration</li>
+        </ul>
+      </div>
+      <div class="act-card t5">
+        <div class="act-num">테마 5</div>
+        <h3>🔒 AI Security &amp; Trust</h3>
+        <ul>
+          <li>WN211B: AI Security — 안전하고 견고한 AI 환경</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DETAILED SESSIONS -->
+<section>
+  <div class="container">
+    <div class="section-title">세션별 상세 요약</div>
+    <p class="section-desc">WN201B ~ WN215B — 15개 세션 전체 내용</p>
+
+    <!-- THEME 1: Agentic AI -->
+    <div class="theme-group">
+      <div class="theme-group-header">
+        <span class="theme-emoji">🤖</span>
+        <div>
+          <div class="theme-group-title">Agentic AI</div>
+          <div class="theme-group-subtitle">CoWork, CoCo, Cortex Agents, Agentic ML</div>
+        </div>
+      </div>
+
+      <div class="timeline">
+
+        <!-- WN202B -->
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--sf-pink);"></div>
+          <div class="timeline-card">
+            <div class="session-num">WN202B</div>
+            <h3>Snowflake CoWork &amp; Cortex Agents</h3>
+            <p class="session-subtheme">주제: Scaling Agents to Business Users</p>
+            <img src="screenshots/sessions/wn202.jpg" alt="WN202B Snowflake CoWork" class="scene-capture">
+            <p class="scene-caption">WN202B 세션 슬라이드 — Snowflake CoWork (구 Snowflake Intelligence) 주요 발표 내용</p>
+            <ul class="point-list">
+              <li><strong>제품 리브랜드</strong>: Snowflake Intelligence → <strong>Snowflake CoWork</strong></li>
+              <li><strong>Personal Agent</strong>: Memory / Skills / Plugins / iOS App (GA Soon)</li>
+              <li><strong>Autonomous Agent</strong>: Deep Research (GA Soon), Analytical Search (PuPr)</li>
+              <li><strong>Artifacts</strong>: 라이브 차트/테이블 자동 갱신·공유 (PrPr Soon)</li>
+              <li><strong>Agent Studio + Governance</strong>: 전체 에이전트 관리·감사 로그 자동 상속</li>
+            </ul>
+            <div class="status-row">
+              <span class="status-chip status-soon">Deep Research GA Soon</span>
+              <span class="status-chip status-pp">Analytical Search PuPr</span>
+              <span class="status-chip status-priv">Artifacts PrPr Soon</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- WN203B -->
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--sf-pink);"></div>
+          <div class="timeline-card">
+            <div class="session-num">WN203B</div>
+            <h3>Cortex Code — Ideas to Production</h3>
+            <p class="session-subtheme">주제: Agents for Data Teams</p>
+            <img src="screenshots/sessions/wn203.jpg" alt="WN203B Cortex Code CoCo" class="scene-capture">
+            <p class="scene-caption">WN203B 세션 슬라이드 — CoCo Desktop, Cloud Agents, Skills &amp; Plugin Sharing</p>
+            <ul class="point-list">
+              <li><strong>신규 인터페이스</strong>: CoCo Desktop (GA Soon) / CoCo Mobile App / Slack Bot (PuPr Soon)</li>
+              <li><strong>CoCo on Snowsight 강화</strong>: MCP Connector / Auto Navigation / Snap &amp; Ask</li>
+              <li><strong>Cloud Agents</strong>: Web 검색·파일 조작·Bash/Python/dbt 실행을 Snowsight에서 가능하게 (PuPr)</li>
+              <li><strong>Skills &amp; Plugin Sharing</strong>: 관리·공유 가능, CoCo 및 CoWork 전체에서 사용 가능 (PrPr)</li>
+              <li><strong>CoCo Agent SDK</strong>: 독자 에이전트 구축 / CoCo를 모든 앱과 워크플로우에 연동 가능</li>
+            </ul>
+            <div class="status-row">
+              <span class="status-chip status-soon">CoCo Desktop GA Soon</span>
+              <span class="status-chip status-pp">Cloud Agents PuPr</span>
+              <span class="status-chip status-priv">Skills Sharing PrPr</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- WN214B -->
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--sf-pink);"></div>
+          <div class="timeline-card">
+            <div class="session-num">WN214B</div>
+            <h3>Agentic ML in Snowflake</h3>
+            <p class="session-subtheme">주제: 기계학습 신기능 — 에이전틱 ML</p>
+            <img src="screenshots/sessions/wn214.jpg" alt="WN214B Agentic ML" class="scene-capture">
+            <p class="scene-caption">WN214B 세션 슬라이드 — Cortex Training, Visual DAG 파이프라인, 온라인 특징량 스토어</p>
+            <ul class="point-list">
+              <li><strong>Cortex Training</strong>: OSS 모델 기반 SFT (지도 파인튜닝)·강화학습(RL) 지원</li>
+              <li><strong>Visual DAG 파이프라인</strong>: Snowsight DAG 화면에서 드래그&연결 조작 가능, Notebooks/Python 배포 가능, 노드별 WH 지정</li>
+              <li><strong>VS Code / Cursor / CoCo Desktop 확장 기능</strong></li>
+              <li><strong>커스텀 컨테이너 런타임</strong></li>
+              <li><strong>Hugging Face 모델 서빙</strong> (vLLM 기반)</li>
+              <li><strong>스트리밍 데이터용 온라인 특징량 스토어</strong></li>
+              <li><strong>ML Observability</strong>: 정확도 저하/드리프트 탐지 시 CoCo에 의한 자동 개선</li>
+              <li><strong>A/B 테스트</strong></li>
+            </ul>
+            <div class="status-row">
+              <span class="status-chip status-ga">Cortex Training</span>
+              <span class="status-chip status-new">Visual DAG NEW</span>
+              <span class="status-chip status-pp">Online Feature Store</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /theme 1 -->
+
+    <!-- THEME 2: AI-Ready Data Foundation -->
+    <div class="theme-group">
+      <div class="theme-group-header">
+        <span class="theme-emoji">📊</span>
+        <div>
+          <div class="theme-group-title">AI-Ready Data Foundation</div>
+          <div class="theme-group-subtitle">시맨틱 레이어, 코넥티비티, 거버넌스</div>
+        </div>
+      </div>
+
+      <div class="timeline">
+
+        <!-- WN204B -->
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--sf-blue);"></div>
+          <div class="timeline-card">
+            <div class="session-num">WN204B</div>
+            <h3>Zero to a Trusted Semantic Layer</h3>
+            <p class="session-subtheme">주제: Business Semantic for AI &amp; BI</p>
+            <img src="screenshots/sessions/wn204.jpg" alt="WN204B Semantic Layer" class="scene-capture">
+            <p class="scene-caption">WN204B 세션 슬라이드 — Semantic View Autopilot, Semantic Studio, 고급 시맨틱스</p>
+            <ul class="point-list">
+              <li><strong>Semantic View Autopilot</strong>: Power BI·Tableau·dbt에서 메트릭·필터·조인을 자동 추출해 시맨틱 뷰 생성, 쿼리 이력을 분석해 Verified Query·필터 제안 자동화</li>
+              <li><strong>Semantic Studio</strong>: 시맨틱 뷰 전용 IDE (Workspaces 내), 비주얼 편집·Git 네이티브 (GitHub CI/CD 연동), CoCo를 활용한 작성/편집 지원</li>
+              <li><strong>고급 시맨틱스</strong>: 비율 메트릭, 세미 가산 메트릭, LOD 계산 (올바른 그레인으로 자동 집계)</li>
+              <li><strong>XMLA 엔드포인트</strong> (PrPr Soon): Power BI (DAX) / Excel (MDX)에서 시맨틱 뷰로 라이브 연결 (AtScale 제공)</li>
+              <li><strong>Open Semantic Interchange (OSI)</strong>: 시맨틱 메타데이터 오픈 표준, 80개 이상 파트너 참여</li>
+              <li><strong>거버넌스 통합</strong>: 시맨틱 뷰의 모델 레벨 리니지, 태그 지원</li>
+            </ul>
+            <div class="status-row">
+              <span class="status-chip status-new">Semantic Studio NEW</span>
+              <span class="status-chip status-soon">XMLA PrPr Soon</span>
+              <span class="status-chip status-ga">OSI GA</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- WN207B -->
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--sf-blue);"></div>
+          <div class="timeline-card">
+            <div class="session-num">WN207B</div>
+            <h3>Connectivity for AI-Ready Pipelines</h3>
+            <p class="session-subtheme">주제: 코넥티비티 / AI-Ready 파이프라인</p>
+            <img src="screenshots/sessions/wn207.jpg" alt="WN207B Connectivity" class="scene-capture">
+            <p class="scene-caption">WN207B 세션 슬라이드 — Datastream, 제로카피 통합, Openflow, Snowpipe</p>
+            <ul class="point-list">
+              <li><strong>Snowflake Datastream</strong>: Kafka 호환 API로 이벤트를 Snowflake에 직접 수집, 토픽과 테이블 자동 동기화 (PrPr Soon)</li>
+              <li><strong>제로카피 통합</strong>: SAP (GA), Salesforce (GA), Workday (PrPr), AVEVA Connect, IBM watsonx.data (신규 연동)</li>
+              <li><strong>Openflow 강화</strong>: GCP 배포 (GA), API/오브젝트 모델 (PrPr), 모니터링·알림, 커넥터 확충</li>
+              <li><strong>파일 처리 저비용화</strong>: Snowpipe 새 요금제, 자동 설정, 기밀 데이터 보호 (PrPr)</li>
+              <li><strong>AI 지원 운영</strong>: Snowflake CoCo로 구축·트러블슈팅 지원</li>
+            </ul>
+            <div class="status-row">
+              <span class="status-chip status-priv">Datastream PrPr Soon</span>
+              <span class="status-chip status-ga">SAP GA</span>
+              <span class="status-chip status-ga">GCP Openflow GA</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- WN210B -->
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--sf-blue);"></div>
+          <div class="timeline-card">
+            <div class="session-num">WN210B</div>
+            <h3>Innovations in Data and AI Governance</h3>
+            <p class="session-subtheme">주제: 데이터 &amp; AI 거버넌스 / Horizon Catalog</p>
+            <img src="screenshots/sessions/wn210a.jpg" alt="WN210B Governance 1/3" class="scene-capture">
+            <p class="scene-caption">WN210B (1/3) — 상호운용성: Iceberg v3, Catalog-Linked DB, Iceberg REST</p>
+            <img src="screenshots/sessions/wn210b.jpg" alt="WN210B Governance 2/3" class="scene-capture">
+            <p class="scene-caption">WN210B (2/3) — 컨텍스트: Semantic View 자동 발견, MCP 연동, Agentic Query</p>
+            <img src="screenshots/sessions/wn210c.jpg" alt="WN210B Governance 3/3" class="scene-capture">
+            <p class="scene-caption">WN210B (3/3) — 거버넌스 &amp; 보안: AI 자동 기밀 데이터 보호, Cortex AI Guardrails</p>
+            <ul class="point-list">
+              <li><strong>INTEROPERABILITY</strong>: Iceberg v3 (GA): Deletion Vectors·VARIANT·Row Lineage 지원 / Catalog-Linked DB: AWS Glue·Unity Catalog·OneLake를 Horizon에 직접 통합 / Iceberg REST Catalog API (GA): Spark·Flink·Trino 양방향</li>
+              <li><strong>CONTEXT</strong>: Automatic Semantic View Discovery — CoCo가 일치도·인기·신선도로 자동 발견·적용 / MCP 연동: Claude·Power BI·Tableau에 거버넌스된 시맨틱 뷰 제공 / Agentic Query: Horizon이 인식하는 모든 것을 CoCo로 쿼리 가능</li>
+              <li><strong>GOVERNANCE &amp; SECURITY</strong>: AI 자동 기밀 데이터 보호 (탐지→태그→정책 자동 적용) / Cortex AI Guardrails: Prompt Injection Defense (GA), Sensitive Data Protection in AI Outputs (PrPr) / Intent-Driven Governance: 의도를 기술하면 Snowflake가 정책 구현 / AI Governance Dashboard</li>
+            </ul>
+            <div class="status-row">
+              <span class="status-chip status-ga">Iceberg v3 GA</span>
+              <span class="status-chip status-ga">Catalog-Linked DB GA</span>
+              <span class="status-chip status-ga">Prompt Injection GA</span>
+              <span class="status-chip status-priv">AI Output Protection PrPr</span>
+              <span class="status-chip status-new">Intent-Driven Gov NEW</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /theme 2 -->
+
+    <!-- THEME 3: Developer Experience -->
+    <div class="theme-group">
+      <div class="theme-group-header">
+        <span class="theme-emoji">🛠</span>
+        <div>
+          <div class="theme-group-title">Developer Experience</div>
+          <div class="theme-group-subtitle">Apps, CoCo Desktop, Pipeline, Observability</div>
+        </div>
+      </div>
+
+      <div class="timeline">
+
+        <!-- WN215B -->
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--sf-green);"></div>
+          <div class="timeline-card">
+            <div class="session-num">WN215B</div>
+            <h3>Build and Deploy Apps at Lightning Speed</h3>
+            <p class="session-subtheme">주제: Developer Experience — Snowflake App Runtime</p>
+            <img src="screenshots/sessions/wn215.jpg" alt="WN215B App Runtime" class="scene-capture">
+            <p class="scene-caption">WN215B 세션 슬라이드 — Snowflake App Runtime, CoCo를 활용한 앱 개발</p>
+            <ul class="point-list">
+              <li><strong>Snowflake App Runtime</strong>: 1개 명령어로 Node.js/Python 시큐어 풀스택 앱 배포 (컨테이너/서버 관리 불필요)</li>
+              <li><strong>CoCo를 활용한 앱 개발</strong>: "앱을 기술하고 이동" — 자동 코드 생성·데이터 연결·Live URL 배포</li>
+              <li><strong>Cortex SDK</strong>: Snowflake에서 데이터를 이동하지 않고 Agentic 앱 개발</li>
+              <li><strong>파트너 툴 연동</strong>: Vercel / Superblocks / Retool</li>
+              <li><strong>Native Apps Go Agentic</strong>: 자연어로 조작하는 앱으로</li>
+              <li><strong>바이브 코딩된 리스크 높은 앱</strong>: 거버넌스 사각지대·기밀 데이터 유출 방지</li>
+            </ul>
+            <div class="status-row">
+              <span class="status-chip status-pp">App Runtime PuPr</span>
+              <span class="status-chip status-new">CoCo App Dev NEW</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- WN209B -->
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--sf-green);"></div>
+          <div class="timeline-card">
+            <div class="session-num">WN209B</div>
+            <h3>Smart Pipeline Development</h3>
+            <p class="session-subtheme">주제: Data Processing &amp; DevOps</p>
+            <img src="screenshots/sessions/wn209.jpg" alt="WN209B Pipeline" class="scene-capture">
+            <p class="scene-caption">WN209B 세션 슬라이드 — Snowpark Connect, Visual DAG, dbt Projects</p>
+            <ul class="point-list">
+              <li><strong>Snowpark</strong>: 사설 PyPI 지원, DB-API로 외부 DB 데이터 수집 가능</li>
+              <li><strong>Snowpark Connect</strong>: 기존 Spark 파이프라인 이전 → 평균 42% 비용 절감·5.1배 고속화</li>
+              <li><strong>Pipeline Builder</strong>: 자연어로 파이프라인 요건 전달만 하면 태스크 그래프 자동 생성</li>
+              <li><strong>dbt Projects on Snowflake</strong>: dbt Fusion / Slim CI / 열 리니지 지원, Dynamic Table 통합 강화</li>
+              <li><strong>CoCo</strong>: 프롬프트에서 파이프라인 구축 (ADE Bench 72.1%)</li>
+            </ul>
+            <div class="status-row">
+              <span class="status-chip status-ga">Snowpark Connect</span>
+              <span class="status-chip status-new">Pipeline Builder NEW</span>
+              <span class="status-chip status-ga">dbt Fusion</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- WN201B -->
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--sf-green);"></div>
+          <div class="timeline-card">
+            <div class="session-num">WN201B</div>
+            <h3>AI-Powered Observability at Scale with Observe by Snowflake</h3>
+            <p class="session-subtheme">주제: Lakehouse 네이티브 옵저버빌리티 플랫폼</p>
+            <img src="screenshots/sessions/wn201.jpg" alt="WN201B Observe" class="scene-capture">
+            <p class="scene-caption">WN201B 세션 슬라이드 — Observe by Snowflake, AI SRE Skills, CoCo for Observability</p>
+            <ul class="point-list">
+              <li><strong>Observe by Snowflake</strong>: 텔레메트리 최적화 Lakehouse 기반 차세대 옵저버빌리티 ("Lakehouse Enabled")</li>
+              <li><strong>AI SRE Skills &amp; Connectors</strong>: 알림 트리아지·이상치 탐지·트레이스 분석 등 스킬 추가, Atlassian/Notion/Slack 연동, RBAC·감사 로그·OAuth 지원</li>
+              <li><strong>CoCo for Observability</strong>: CoCo에서 Observe 컨텍스트에 접근, 비즈니스 맥락이 포함된 고정밀 답변 제공</li>
+              <li><strong>Observe on Iceberg</strong>: 수집한 텔레메트리 데이터를 Iceberg 테이블에 저장, 어떤 쿼리 엔진에서도 접근 가능·데이터 이동 없이 공유</li>
+              <li><strong>고속 탐지·트러블슈팅 기능</strong>: 상관 태그 상속, APM 서비스 맵, 이상 탐지 모니터, 로그→메트릭 추출 (일부 PrPr)</li>
+            </ul>
+            <div class="status-row">
+              <span class="status-chip status-ga">Observe GA</span>
+              <span class="status-chip status-new">AI SRE Skills NEW</span>
+              <span class="status-chip status-priv">Advanced Detection PrPr</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /theme 3 -->
+
+    <!-- THEME 4: Platform -->
+    <div class="theme-group">
+      <div class="theme-group-header">
+        <span class="theme-emoji">⚡</span>
+        <div>
+          <div class="theme-group-title">Platform</div>
+          <div class="theme-group-subtitle">Adaptive Compute, Postgres, Lakehouse, FinOps, Migration</div>
+        </div>
+      </div>
+
+      <div class="timeline">
+
+        <!-- WN205B -->
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--sf-gold);"></div>
+          <div class="timeline-card">
+            <div class="session-num">WN205B</div>
+            <h3>Adaptive Compute — Simplify Warehouse Management</h3>
+            <p class="session-subtheme">주제: 컴퓨트 엔진 최적화</p>
+            <img src="screenshots/sessions/wn205.jpg" alt="WN205B Adaptive Compute" class="scene-capture">
+            <p class="scene-caption">WN205B 세션 슬라이드 — Adaptive Warehouse GA, Gen2 기본적용, Interactive WH</p>
+            <ul class="point-list">
+              <li><strong>Adaptive Warehouse GA</strong>: WH 크기 지정 불요, 최신 하드웨어/소프트웨어(=Graviton4) 활용으로 성능 향상</li>
+              <li><strong>새 파라미터</strong>: MAX_QUERY_PERFORMANCE_LEVEL / QUERY_THROUGHPUT_MULTIPLIER</li>
+              <li><strong>Gen2 기본적용</strong></li>
+              <li><strong>쿼리 이력 확장</strong>: 쿼리 단위 비용 정보 포함</li>
+              <li><strong>Interactive Table &amp; Warehouse</strong>: 스트리밍/CDC 지원</li>
+            </ul>
+            <div class="status-row">
+              <span class="status-chip status-ga">Adaptive Warehouse GA</span>
+              <span class="status-chip status-ga">Gen2 Default</span>
+              <span class="status-chip status-pp">Interactive Table PuPr</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- WN208B -->
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--sf-gold);"></div>
+          <div class="timeline-card">
+            <div class="session-num">WN208B</div>
+            <h3>Power Real-Time Apps without Complex Data Movement</h3>
+            <p class="session-subtheme">주제: 리얼타임 앱 / Postgres + Unistore</p>
+            <img src="screenshots/sessions/wn208.jpg" alt="WN208B Postgres Unistore" class="scene-capture">
+            <p class="scene-caption">WN208B 세션 슬라이드 — Postgres Mirroring, pg_lake, Hybrid Table 강화</p>
+            <ul class="point-list">
+              <li><strong>Postgres Mirroring</strong> (PuPr Soon): Snowflake Postgres(OLTP)와 Snowflake(OLAP) 간 스키마와 테이블 미러링. 먼저 Postgres→Snowflake. Snowflake→Postgres는 9월 Preview 예정</li>
+              <li><strong>pg_lake</strong> (GA Soon): Postgres와 Snowflake 간 파일 이동, OLTP와 OLAP 간 공유 Iceberg 테이블 생성 가능</li>
+              <li><strong>UniStore &amp; Hybrid Table 강화</strong>: 8배 성능 향상, Gen2 XS 웨어하우스 사용 시 최대 6,000 QPS, Hybrid Table 리퀘스트 요금 폐지로 최대 40% 비용 절감, Azure 지원</li>
+            </ul>
+            <div class="status-row">
+              <span class="status-chip status-soon">Postgres Mirroring PuPr Soon</span>
+              <span class="status-chip status-soon">pg_lake GA Soon</span>
+              <span class="status-chip status-pp">Hybrid Tables 8x PuPr</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- WN212B -->
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--sf-gold);"></div>
+          <div class="timeline-card">
+            <div class="session-num">WN212B</div>
+            <h3>Beyond Silos — Lakehouse Interoperability</h3>
+            <p class="session-subtheme">주제: Lakehouse 상호 운용성 / Iceberg</p>
+            <img src="screenshots/sessions/wn212.jpg" alt="WN212B Lakehouse Iceberg" class="scene-capture">
+            <p class="scene-caption">WN212B 세션 슬라이드 — Iceberg V3, Apache Polaris, Horizon Catalog</p>
+            <ul class="point-list">
+              <li><strong>Iceberg V3</strong> (PuPr): Deletion Vectors / VARIANT 형 / Row Lineage</li>
+              <li><strong>Snowflake Storage GA</strong>: $23.3/TB/월 (업계 최저), 풀 매니지드</li>
+              <li><strong>Apache Polaris ASF 톱레벨 승격</strong>: 벤더 종속 없음</li>
+              <li><strong>Horizon Catalog</strong>: 외부 엔진의 Read (GA) / Write (PuPr Soon)</li>
+              <li><strong>FGAC for Iceberg</strong>: 모든 엔진 일관 정책 적용·통합 감사</li>
+            </ul>
+            <div class="status-row">
+              <span class="status-chip status-pp">Iceberg V3 PuPr</span>
+              <span class="status-chip status-ga">Snowflake Storage GA</span>
+              <span class="status-chip status-ga">Horizon Catalog Read GA</span>
+              <span class="status-chip status-soon">Write PuPr Soon</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- WN206B -->
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--sf-gold);"></div>
+          <div class="timeline-card">
+            <div class="session-num">WN206B</div>
+            <h3>Optimize, Govern, and Scale Your Snowflake Environment</h3>
+            <p class="session-subtheme">주제: FinOps — 최적화·거버넌스·스케일</p>
+            <img src="screenshots/sessions/wn206.jpg" alt="WN206B FinOps" class="scene-capture">
+            <p class="scene-caption">WN206B 세션 슬라이드 — 조직 관리 Hub, 예산/비용 관리, Well-Architected Framework</p>
+            <ul class="point-list">
+              <li><strong>조직 관리자용 Hub와 Cortex Agent</strong>: 조직 전체의 비용과 보안 인사이트, 조직 관리용 CoCo 스킬</li>
+              <li><strong>세밀한 예산/비용 관리 기능</strong>: 어카운트 횡단 예산 설정, 팀·사용자 단위 비용 관리, 비용 상태에 따른 커스텀 액션</li>
+              <li><strong>조직 단위 AI 비용 관리</strong></li>
+              <li><strong>Well-Architected Framework (WAF)</strong>: Snowflake 베스트 프랙티스 기반 비용 최적화</li>
+            </ul>
+            <div class="status-row">
+              <span class="status-chip status-new">Org Hub NEW</span>
+              <span class="status-chip status-new">AI Cost Governance NEW</span>
+              <span class="status-chip status-new">WAF NEW</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- WN213B -->
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--sf-gold);"></div>
+          <div class="timeline-card">
+            <div class="session-num">WN213B</div>
+            <h3>Modernizing Your Data Estate</h3>
+            <p class="session-subtheme">주제: Migrations &amp; Modernization</p>
+            <img src="screenshots/sessions/wn213.jpg" alt="WN213B Modernization" class="scene-capture">
+            <p class="scene-caption">WN213B 세션 슬라이드 — Snowflake AIM, Horizon Context, Snowflake Optima</p>
+            <ul class="point-list">
+              <li><strong>Snowflake AIM (AI-Powered Migration)</strong>: AI 기반 데이터 웨어하우스 이전 지원. Oracle/SQL Server/Redshift/Teradata/BigQuery 등 주요 DWH 대응. 코드 변환·유닛 테스트·데이터 검증·ETL 변환을 AI가 자동화 (가상화·모더나이즈도 대상)</li>
+              <li><strong>Horizon Context</strong>: AI/BI/앱 전체에 일관된 비즈니스 컨텍스트 제공</li>
+              <li><strong>Snowflake Optima</strong>: Gen2/Adaptive WH에서 GA, Indexing·쿼리 플랜·Metadata 최적화, 전체 WH 클러스터링 최적화</li>
+            </ul>
+            <div class="status-row">
+              <span class="status-chip status-ga">AIM GA</span>
+              <span class="status-chip status-ga">Optima Gen2 GA</span>
+              <span class="status-chip status-priv">Optima All WH PrPr</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /theme 4 -->
+
+    <!-- THEME 5: AI Security & Trust -->
+    <div class="theme-group">
+      <div class="theme-group-header">
+        <span class="theme-emoji">🔒</span>
+        <div>
+          <div class="theme-group-title">AI Security &amp; Trust</div>
+          <div class="theme-group-subtitle">Agent Identity, Guardrails, BCDR 2.0</div>
+        </div>
+      </div>
+
+      <div class="timeline">
+
+        <!-- WN211B -->
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--sf-pink);"></div>
+          <div class="timeline-card">
+            <div class="session-num">WN211B</div>
+            <h3>AI Security — Secure &amp; Resilient AI Estate</h3>
+            <p class="session-subtheme">주제: Protecting with and from AI</p>
+            <img src="screenshots/sessions/wn211.jpg" alt="WN211B AI Security" class="scene-capture">
+            <p class="scene-caption">WN211B 세션 슬라이드 — AI Security Posture, Agent Identity, Horizon AI Guardrails</p>
+            <ul class="point-list">
+              <li><strong>AI Security Posture Management</strong>: Trust Center에서 AI·데이터·거버넌스 일원 가시화</li>
+              <li><strong>Agent Identity</strong> (PuPr): AI Agent 단위로 조작을 식별하고 감사·정책 제어에 활용</li>
+              <li><strong>Horizon AI Guardrails</strong>: Prompt Injection 등 공격 자동 방어</li>
+              <li><strong>Enterprise MCP Gateway (Natoma)</strong>: 외부 시스템에 대한 Agent 연결 일원 거버넌스</li>
+              <li><strong>Data Exfiltration Protection</strong>: 비정상적인 데이터 이동 탐지·Movement Policy로 제어</li>
+              <li><strong>Resilience</strong>: 이뮤터블(WORM) 백업, Account Replication으로 랜섬웨어 대책</li>
+            </ul>
+            <div class="status-row">
+              <span class="status-chip status-ga">Prompt Injection Defense GA</span>
+              <span class="status-chip status-pp">Agent Identity PuPr</span>
+              <span class="status-chip status-new">Enterprise MCP Gateway NEW</span>
+              <span class="status-chip status-new">Data Exfil Protection NEW</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /theme 5 -->
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SUMMARY -->
+<section style="background: linear-gradient(135deg, var(--sf-navy-mid), var(--sf-navy));">
+  <div class="container">
+    <div class="section-title">Summit 2026 — 5대 테마 요약</div>
+    <p class="section-desc">브레이크아웃 세션 전체를 관통하는 핵심 메시지</p>
+    <div class="acts-grid">
+      <div class="act-card t1">
+        <div class="act-num">Agentic AI</div>
+        <h3>CoWork, CoCo, Cortex Agents, Agentic ML</h3>
+        <ul>
+          <li>에이전트가 비즈니스 사용자 전체로 확산</li>
+          <li>Deep Research, Personal Agent, Skills 공유</li>
+          <li>Visual DAG, Cortex Training</li>
+        </ul>
+      </div>
+      <div class="act-card t2">
+        <div class="act-num">AI-Ready Data Foundation</div>
+        <h3>시맨틱 레이어, 코넥티비티, 거버넌스</h3>
+        <ul>
+          <li>Semantic View Autopilot + Semantic Studio</li>
+          <li>Datastream (Kafka Made Simple)</li>
+          <li>Intent-Driven Governance</li>
+        </ul>
+      </div>
+      <div class="act-card t3">
+        <div class="act-num">Developer Experience</div>
+        <h3>Apps, CoCo Desktop, React 지원</h3>
+        <ul>
+          <li>App Runtime 1-command 배포</li>
+          <li>Snowpark Connect 5.1× 고속화</li>
+          <li>Observe Lakehouse-native 옵저버빌리티</li>
+        </ul>
+      </div>
+      <div class="act-card t4">
+        <div class="act-num">Platform</div>
+        <h3>Adaptive Compute, Postgres, Lakehouse, FinOps</h3>
+        <ul>
+          <li>Adaptive WH GA (~2배 빠름)</li>
+          <li>Postgres Mirroring + pg_lake</li>
+          <li>Iceberg V3 + Polaris ASF</li>
+          <li>Snowflake AIM (AI 이전 지원)</li>
+        </ul>
+      </div>
+      <div class="act-card t5">
+        <div class="act-num">AI Security &amp; Trust</div>
+        <h3>Agent Identity, Guardrails, BCDR 2.0</h3>
+        <ul>
+          <li>Prompt Injection Defense GA</li>
+          <li>Agent Identity (에이전트 단위 제어)</li>
+          <li>Enterprise MCP Gateway (Natoma)</li>
+          <li>WORM 백업 + Account Replication</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Snowflake Summit 2026 What's New Breakout Sessions 요약 · 작성일: 2026년 6월 8일</p>
+  <p style="margin-top: 8px;">
+    Day 1 &amp; Day 2 키노트 상세 요약:
+    <a href="https://sf-summit26-kr.github.io/platform-keynote/">플랫폼 키노트 페이지 →</a>
+  </p>
+</footer>
+
+</body>
+</html>
